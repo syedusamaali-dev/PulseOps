@@ -11,7 +11,21 @@ app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/pulseops')
-  .then(() => console.log('Connected to MongoDB'))
+  .then(async () => {
+    console.log('Connected to MongoDB');
+    // Seed database if empty
+    const count = await Incident.countDocuments();
+    if (count === 0) {
+      console.log('Seeding sample incidents...');
+      await Incident.insertMany([
+        { title: 'High latency in API Gateway', severity: 'Critical', system: 'API', status: 'Active', timestamp: new Date(Date.now() - 1000 * 60 * 30), analysis: 'The API Gateway is currently experiencing high load due to a sudden spike in incoming requests from a new deployment.', remediation: 'Scale up the API Gateway instances and investigate the source of the traffic spike.' },
+        { title: 'Database connection timeouts', severity: 'Critical', system: 'DB', status: 'Resolved', timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), analysis: 'Connection pool exhausted due to unclosed connections in the user service.', remediation: 'Update the user service to properly close database connections after use.' },
+        { title: 'Authentication failures in EU region', severity: 'Med', system: 'Auth', status: 'Active', timestamp: new Date(Date.now() - 1000 * 60 * 15) },
+        { title: 'Frontend dashboard CSS failing to load on Safari', severity: 'Low', system: 'Frontend', status: 'Active', timestamp: new Date(Date.now() - 1000 * 60 * 5) }
+      ]);
+      console.log('Sample incidents seeded successfully.');
+    }
+  })
   .catch(err => console.error('MongoDB connection error:', err));
 
 // Routes
