@@ -1,16 +1,132 @@
-# React + Vite
+# PulseOps ⚡
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **AI-Powered Infrastructure & Incident Dashboard**  
+> A lightweight, production-grade MERN stack application designed for real-time system incident tracking, root-cause diagnostics, and automated remediation recommendations using Google Gemini AI.
 
-Currently, two official plugins are available:
+---
+## Infrastructure Incident Dashboard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![PulseOps Incident Analysis](assets/Issues.PNG)
 
-## React Compiler
+## 📌 Overview
+**PulseOps** serves as a centralized, high-visibility command dashboard for DevOps and software engineering teams. It allows real-time tracking of system-wide outages and performance degradations across core service pillars (**API**, **Auth**, and **Database**). 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+When incidents occur, PulseOps leverages **Google Gemini Free Tier API** to evaluate system alerts and immediately output a concise, 2-sentence root-cause analysis paired with actionable remediation steps—reducing Mean Time to Resolution (MTTR).
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Features
+
+- **Real-Time Incident Monitoring:** Instant visibility into active alerts vs. healthy systems with dark-mode neon status indicators.
+- **Service Categorization:** Filter and track incidents specifically across critical infrastructure zones (`API Engine`, `Auth Service`, `Database`).
+- **Severity & Status Management:** Track alerts by severity (`Low`, `Med`, `Critical`) and toggle lifecycle state (`Active` / `Resolved`).
+- **AI Root-Cause Generator:** One-click integration with Google Gemini AI (`gemini-1.5-flash`) to generate immediate diagnostics and fix instructions.
+- **Glassmorphic Futuristic UI:** Designed with React, Tailwind CSS, and Lucide Icons for high-contrast, modern DevOps operations.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Description |
+| :--- | :--- | :--- |
+| **Frontend** | React, Tailwind CSS, Lucide Icons | Single-page responsive dashboard UI |
+| **Backend** | Node.js, Express.js | REST API server & AI orchestrator |
+| **Database** | MongoDB, Mongoose | Schema-validated document store |
+| **AI Integration**| Google Generative AI SDK (`gemini-1.5-flash`) | Automated root-cause analysis engine |
+
+---
+
+## 📂 Project Structure
+
+```text
+pulseops/
+├── server.js      # Express server, MongoDB connection, REST API & Gemini endpoint
+├── Incident.js    # Mongoose data schema for incident alerts
+├── App.jsx        # Complete React single-page UI dashboard
+├── .env           # Environment variables (Mongo URI, Gemini API Key)
+└── package.json   # Dependencies and script definitions
+```
+
+---
+
+## 🚦 Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18+ recommended)
+- **MongoDB** instance running locally or via MongoDB Atlas
+- **Google Gemini API Key** (Get one for free at [Google AI Studio](https://aistudio.google.com/))
+
+### 1. Installation
+
+Clone the repository and install dependencies:
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/pulseops.git
+cd pulseops
+
+# Install backend dependencies
+npm install express mongoose cors dotenv @google/generative-ai
+
+# Install frontend dependencies (if separate frontend setup or standard React app)
+npm install lucide-react
+```
+
+### 2. Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/pulseops
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+### 3. Running the Server
+
+Start the Node/Express backend:
+
+```bash
+node server.js
+```
+
+Start your React development environment (e.g. via Vite or Create React App):
+
+```bash
+npm run dev
+```
+
+The server will connect to MongoDB, and the dashboard UI will communicate via `http://localhost:5000/api/incidents`.
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/incidents` | Fetch all incidents ordered by creation time |
+| `POST` | `/api/incidents` | Dispatch/create a new incident record |
+| `PATCH` | `/api/incidents/:id` | Update incident status (`Active` ↔ `Resolved`) |
+| `POST` | `/api/incidents/:id/analyze` | Trigger Gemini AI root-cause analysis and save result |
+
+---
+
+## 📋 Data Schema (`Incident.js`)
+
+```typescript
+{
+  title: String,        // e.g., "High latency on DB writes"
+  severity: String,     // 'Low' | 'Med' | 'Critical'
+  status: String,       // 'Active' | 'Resolved'
+  system: String,       // 'API' | 'Auth' | 'DB'
+  analysis: String,     // Generated by Gemini AI
+  timestamps: true      // createdAt, updatedAt
+}
+```
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
